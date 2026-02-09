@@ -14,114 +14,28 @@ body {
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0F0F1A 0%, #1A1A2E 25%, #16213E 50%, #1E1B4B 75%, #0F0F1A 100%);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
+  background-color: #0f172a;
   min-height: 100vh;
-}
-
-@keyframes gradientBG {
-
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-/* Glassmorphism utilities */
+/* Simple card styles */
 @layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
   }
 
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  .card-hover {
+    transition: all 0.2s ease;
   }
 
-  .glass-dark {
-    background: rgba(15, 15, 26, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .glow-border {
-    position: relative;
-  }
-
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, #7C3AED, #06B6D4, #EC4899, #7C3AED);
-    background-size: 300% 300%;
-    animation: borderGlow 4s ease infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  @keyframes borderGlow {
-
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 50%, #EC4899 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .btn-glow {
-    background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), 0 0 40px rgba(124, 58, 237, 0.2);
-    transition: all 0.3s ease;
-  }
-
-  .btn-glow:hover {
-    box-shadow: 0 0 30px rgba(124, 58, 237, 0.6), 0 0 60px rgba(124, 58, 237, 0.3);
-    transform: translateY(-2px);
-  }
-
-  .btn-glow:active {
-    transform: translateY(0);
-  }
-
-  .btn-cyan {
-    background: linear-gradient(135deg, #06B6D4 0%, #14B8A6 100%);
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
-  }
-
-  .btn-cyan:hover {
-    box-shadow: 0 0 30px rgba(6, 182, 212, 0.6), 0 0 60px rgba(6, 182, 212, 0.3);
-    transform: translateY(-2px);
+  .card-hover:hover {
+    border-color: #475569;
   }
 }
 
@@ -132,31 +46,29 @@ code {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  background: #1e293b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #7C3AED, #4F46E5);
-  border-radius: 10px;
+  background: #475569;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #8B5CF6, #6366F1);
+  background: #64748b;
 }
 
 /* Input focus styles */
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: rgba(124, 58, 237, 0.5) !important;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
-/* Smooth transitions for all interactive elements */
+/* Smooth transitions */
 button,
 a,
-input,
-.glass {
-  transition: all 0.3s ease;
+input {
+  transition: all 0.2s ease;
 }
